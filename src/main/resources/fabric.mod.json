@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "autobuilder",
+  "version": "${version}",
+  "name": "Auto Builder",
+  "description": "Builds a schematic (.nbt / .litematic) by itself: mines missing blocks, walks and places them. Open the menu with U.",
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": { "client": ["com.autobuilder.AutoBuilder"] },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
