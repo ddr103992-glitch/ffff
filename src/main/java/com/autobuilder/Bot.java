@@ -20,7 +20,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
@@ -143,7 +143,7 @@ public final class Bot {
 		}
 
 		if (this.stateTicks % 40 == 0) {
-			player.displayClientMessage(Component.literal("Стройка: осталось " + this.todo().size() + "/" + this.totalJobs), true);
+			player.sendOverlayMessage(Component.literal("Стройка: осталось " + this.todo().size() + "/" + this.totalJobs));
 		}
 
 		switch (this.state) {
@@ -359,9 +359,6 @@ public final class Bot {
 
 		this.lookAt(player, hit.getLocation());
 		InteractionResult result = this.mc.gameMode.useItemOn(player, InteractionHand.MAIN_HAND, hit);
-		if (result.consumesAction()) {
-			player.swing(InteractionHand.MAIN_HAND);
-		}
 		this.placeCooldown = PLACE_DELAY_TICKS;
 
 		if (!level.getBlockState(t.pos()).is(t.block())) {
@@ -565,7 +562,6 @@ public final class Bot {
 				? clip.getDirection() : Direction.UP;
 		this.lookAt(player, Vec3.atCenterOf(digging));
 		this.mc.gameMode.continueDestroyBlock(digging, face);
-		player.swing(InteractionHand.MAIN_HAND);
 	}
 
 	private void tickPickup(LocalPlayer player, ClientLevel level) {
@@ -643,7 +639,7 @@ public final class Bot {
 			if (p.getInventory().getItem(i).is(item)) {
 				int hotbar = this.freeOrAnyHotbarSlot(p);
 				p.getInventory().setSelectedSlot(hotbar);
-				this.mc.gameMode.handleInventoryMouseClick(p.inventoryMenu.containerId, i, hotbar, ClickType.SWAP, p);
+				this.mc.gameMode.handleContainerInput(p.inventoryMenu.containerId, i, hotbar, ContainerInput.SWAP, p);
 				return false;
 			}
 		}
